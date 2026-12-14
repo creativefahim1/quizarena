@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us / যোগাযোগ — QuizArena</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand"><img src="assets/favicon.svg" alt="Logo" /><span>QuizArena</span></a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="privacy.html" class="nav-link">Privacy</a>
+        <a href="terms.html" class="nav-link">Terms</a>
+        <a href="contact.html" class="nav-link active">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <article class="page-card">
+      <h1>যোগাযোগ করুন / Contact Us</h1>
+      <p>যেকোনো প্রশ্ন, নতুন কুইজের পরামর্শ, ভুল সংশোধন বা স্পনসরশিপের জন্য নিচের ফর্মের মাধ্যমে আমাদের মেসেজ পাঠাতে পারেন।</p>
+      <p>Have a question, quiz suggestion, bug report, or sponsorship inquiry? Send us a message below.</p>
+
+      <form id="contact-form" style="margin-top: 20px;">
+        <div class="form-group">
+          <label for="c-name">Name / নাম</label>
+          <input id="c-name" class="input" type="text" required placeholder="Your Name" />
+        </div>
+        <div class="form-group">
+          <label for="c-email">Email / ইমেইল</label>
+          <input id="c-email" class="input" type="email" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="c-msg">Message / বার্তা</label>
+          <textarea id="c-msg" class="input" rows="4" required placeholder="Write your message..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="margin-top: 14px;">Send Message / মেসেজ পাঠান</button>
+        <p id="c-status" style="margin-top: 12px; color: var(--success); font-weight: 600;" class="hidden"></p>
+      </form>
+      <p style="margin-top: 24px;"><a href="index.html" class="btn btn-secondary">← Back to Home</a></p>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="container footer-bottom">© 2026 QuizArena. All rights reserved.</div>
+  </footer>
+  <script src="js/config.js"></script>
+  <script>
+    document.getElementById("contact-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("c-name").value.trim();
+      const email = document.getElementById("c-email").value.trim();
+      const msg = document.getElementById("c-msg").value.trim();
+      const to = (window.APP_CONFIG && window.APP_CONFIG.contactEmail) || "contact@yourdomain.com";
+      const status = document.getElementById("c-status");
+      status.textContent = "ধন্যবাদ! আপনার মেসেজ প্রস্তুত হয়েছে (অথবা সরাসরি ইমেইল করুন: " + to + ")।";
+      status.classList.remove("hidden");
+      const subject = encodeURIComponent("QuizArena Contact from " + name);
+      const body = encodeURIComponent("From: " + name + " (" + email + ")\n\n" + msg);
+      window.location.href = "mailto:" + to + "?subject=" + subject + "&body=" + body;
+    });
+  </script>
+</body>
+</html>

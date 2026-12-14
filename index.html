@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuizArena — ফ্রি বাংলা ও ইংরেজি কুইজ প্ল্যাটফর্ম</title>
+  <meta name="description" content="বিসিএস, চাকরির প্রস্তুতি, ইসলামিক জ্ঞান, প্রোগ্রামিং, ইংরেজি এবং মজার ব্রেন টিজার কুইজ খেলুন সম্পূর্ণ ফ্রিতে।" />
+  <meta property="og:title" content="QuizArena — Free Bilingual Quiz Platform" />
+  <meta property="og:description" content="Test your knowledge across Job Prep, Islamic Quiz, Coding, English, and Brain Teasers!" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" data-nav="home">
+        <img src="assets/favicon.svg" alt="QuizArena Logo" />
+        <span data-i18n="brand">কুইজ অ্যারেনা</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#home" class="nav-link active" data-nav="home" data-i18n="navHome">হোম</a>
+        <a href="#quizzes" class="nav-link" data-nav="quizzes" data-i18n="navQuizzes">সব কুইজ</a>
+        <a href="#leaderboard" class="nav-link" data-nav="leaderboard" data-i18n="navLeaderboard">লিডারবোর্ড</a>
+        <a href="about.html" class="nav-link" data-i18n="navAbout">আমাদের সম্পর্কে</a>
+        <a href="contact.html" class="nav-link" data-i18n="navContact">যোগাযোগ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="lang-toggle" class="icon-btn" title="Switch Language">English</button>
+        <button id="sound-toggle" class="icon-btn" title="Toggle Sound">🔊</button>
+        <button id="theme-toggle" class="icon-btn" title="Toggle Theme">☀️</button>
+        <button id="auth-open-btn" class="btn btn-primary" data-i18n="loginBtn">লগইন</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME & QUIZZES VIEW -->
+    <section id="view-home">
+      <div class="hero">
+        <div class="hero-badge" data-i18n="heroBadge">ফ্রি বাংলা ও ইংরেজি কুইজ প্ল্যাটফর্ম</div>
+        <h1 data-i18n="heroTitle">প্রতিদিন নতুন কুইজ খেলুন, মেধা যাচাই করুন এবং শীর্ষে থাকুন!</h1>
+        <p data-i18n="heroSubtitle">চাকরির প্রস্তুতি (BCS ও ব্যাংক), ইসলামিক জ্ঞান, প্রোগ্রামিং, ইংরেজি এবং মজার ব্রেন টিজার—সব এক জায়গায়। প্রতিটি প্রশ্নের বিস্তারিত ব্যাখ্যাসহ।</p>
+
+        <div class="hero-cta">
+          <button id="btn-daily-challenge" class="btn btn-primary btn-lg" data-i18n="startDailyBtn">ডেইলি চ্যালেঞ্জ খেলুন</button>
+          <button id="btn-browse-quizzes" class="btn btn-secondary btn-lg" data-i18n="browseAllBtn">সব কুইজ দেখুন</button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-pill"><strong id="stat-quizzes">8+</strong><span data-i18n="statQuizzes">কুইজ সেট</span></div>
+          <div class="stat-pill"><strong id="stat-questions">50+</strong><span data-i18n="statQuestions">মোট প্রশ্ন</span></div>
+          <div class="stat-pill"><strong id="stat-categories">4</strong><span data-i18n="statCategories">ক্যাটাগরি</span></div>
+          <div class="stat-pill"><strong>৳0</strong><span data-i18n="statFree">১০০% ফ্রি</span></div>
+        </div>
+      </div>
+
+      <!-- Daily Featured Challenge -->
+      <div id="daily-challenge-card" class="daily-card"></div>
+
+      <!-- AdSense Top Slot -->
+      <div class="ad-slot" data-ad-slot="topBanner">
+        <span class="ad-slot-label" data-i18n="adLabel">বিজ্ঞাপন (AdSense Ready Slot)</span>
+        <span class="ad-slot-note" data-i18n="adPlaceholderNote">এখানে Google AdSense ব্যানার বসবে (js/config.js থেকে চালু করুন)</span>
+      </div>
+
+      <!-- Quiz Catalog -->
+      <section id="quizzes-section">
+        <div class="toolbar">
+          <div id="category-filters" class="filter-pills"></div>
+          <div class="search-controls">
+            <input id="quiz-search" class="input" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="কুইজ খুঁজুন..." />
+            <select id="difficulty-filter" class="select">
+              <option value="all" data-i18n="allDifficulties">সব লেভেল</option>
+              <option value="easy" data-i18n="diffEasy">সহজ</option>
+              <option value="medium" data-i18n="diffMedium">মাঝারি</option>
+              <option value="hard" data-i18n="diffHard">কঠিন</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="quiz-grid" class="quiz-grid"></div>
+        <div id="quiz-empty" class="empty-state hidden">
+          <p data-i18n="noQuizzesFound">আপনার খোঁজা অনুযায়ী কোনো কুইজ পাওয়া যায়নি।</p>
+          <button id="btn-reset-filters" class="btn btn-secondary" data-i18n="resetFilters">ফিল্টার রিসেট করুন</button>
+        </div>
+      </section>
+
+      <!-- AdSense In-Content Slot -->
+      <div class="ad-slot" data-ad-slot="inContent">
+        <span class="ad-slot-label" data-i18n="adLabel">বিজ্ঞাপন (AdSense Ready Slot)</span>
+        <span class="ad-slot-note" data-i18n="adPlaceholderNote">এখানে Google AdSense ব্যানার বসবে (js/config.js থেকে চালু করুন)</span>
+      </div>
+    </section>
+
+    <!-- QUIZ PLAYER VIEW -->
+    <section id="view-player" class="player-wrap hidden">
+      <div class="player-topbar">
+        <button id="btn-quit-quiz" class="btn btn-secondary" data-i18n="quitQuiz">বের হন</button>
+        <div class="player-stats">
+          <span id="player-q-counter" class="stat-chip">1 / 6</span>
+          <span id="player-points" class="stat-chip">Points: 0</span>
+          <span id="player-streak" class="stat-chip">🔥 0</span>
+          <span id="player-timer" class="stat-chip">⏱️ 30s</span>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div id="player-progress-bar" class="progress-fill"></div>
+      </div>
+
+      <div class="question-card">
+        <div id="player-quiz-title" class="question-title"></div>
+        <h2 id="player-question" class="question-text"></h2>
+        <div id="player-options" class="options-list"></div>
+
+        <div id="player-feedback" class="feedback-box hidden">
+          <h4 id="fb-status"></h4>
+          <p id="fb-explanation"></p>
+          <button id="btn-next-question" class="btn btn-primary"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULT & SHARE VIEW -->
+    <section id="view-result" class="result-wrap hidden">
+      <div class="result-hero">
+        <div id="result-emoji" class="result-emoji">🏆</div>
+        <h2 id="result-headline"></h2>
+        <p id="result-quiz-name" style="color: var(--text-muted); margin-top: 6px;"></p>
+
+        <div class="result-metrics">
+          <div class="metric-box"><strong id="res-score">0</strong><span data-i18n="scoreLabel">মোট স্কোর</span></div>
+          <div class="metric-box"><strong id="res-correct">0/0</strong><span data-i18n="correctLabel">সঠিক উত্তর</span></div>
+          <div class="metric-box"><strong id="res-accuracy">0%</strong><span data-i18n="accuracyLabel">সঠিকতা</span></div>
+          <div class="metric-box"><strong id="res-time">0s</strong><span data-i18n="timeTakenLabel">মোট সময়</span></div>
+        </div>
+
+        <div class="share-panel">
+          <h4 data-i18n="shareTitle">বন্ধুদের সাথে স্কোর শেয়ার করুন ও চ্যালেঞ্জ জানান!</h4>
+          <div class="share-buttons">
+            <button id="btn-share-fb" class="btn btn-fb" data-i18n="shareFacebook">Facebook-এ শেয়ার</button>
+            <button id="btn-share-wa" class="btn btn-wa" data-i18n="shareWhatsApp">WhatsApp-এ শেয়ার</button>
+            <button id="btn-share-copy" class="btn btn-secondary" data-i18n="copyChallenge">চ্যালেঞ্জ কপি করুন</button>
+            <button id="btn-download-card" class="btn btn-primary" data-i18n="downloadCard">স্কোরকার্ড ডাউনলোড (PNG)</button>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button id="btn-play-again" class="btn btn-primary" data-i18n="playAgain">আবার খেলুন</button>
+          <button id="btn-back-quizzes" class="btn btn-secondary" data-i18n="backToQuizzes">অন্য কুইজ খেলুন</button>
+        </div>
+      </div>
+
+      <!-- AdSense Result Slot -->
+      <div class="ad-slot" data-ad-slot="resultBanner">
+        <span class="ad-slot-label" data-i18n="adLabel">বিজ্ঞাপন (AdSense Ready Slot)</span>
+        <span class="ad-slot-note" data-i18n="adPlaceholderNote">এখানে Google AdSense ব্যানার বসবে (js/config.js থেকে চালু করুন)</span>
+      </div>
+
+      <div class="review-section">
+        <h3 data-i18n="reviewAnswers">সব প্রশ্ন ও উত্তর রিভিউ করুন</h3>
+        <div id="result-review-list"></div>
+      </div>
+    </section>
+
+    <!-- LEADERBOARD VIEW -->
+    <section id="view-leaderboard" class="lb-wrap hidden">
+      <div class="lb-header">
+        <div>
+          <h2 data-i18n="leaderboardTitle">গ্লোবাল লিডারবোর্ড</h2>
+          <p style="color: var(--text-muted);" data-i18n="leaderboardSubtitle">সেরা স্কোরারদের তালিকা</p>
+        </div>
+        <span id="lb-mode-badge" class="sync-badge"></span>
+      </div>
+
+      <div id="lb-category-tabs" class="filter-pills"></div>
+      <div id="lb-podium" class="podium-grid"></div>
+
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="rankCol">র‍্যাংক</th>
+              <th data-i18n="playerCol">প্লেয়ার</th>
+              <th data-i18n="categoryCol">বিষয়</th>
+              <th data-i18n="scoreCol">স্কোর</th>
+              <th data-i18n="accuracyCol">সঠিকতা</th>
+            </tr>
+          </thead>
+          <tbody id="lb-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mode Selection Modal -->
+  <div id="mode-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <button id="mode-close-btn" class="modal-close" aria-label="Close">✕</button>
+      <h3 id="mode-quiz-title"></h3>
+      <p style="color: var(--text-muted); margin-top: 6px;" data-i18n="modeSelectTitle">খেলার মোড বেছে নিন</p>
+
+      <button id="mode-exam-btn" class="mode-choice">
+        <strong data-i18n="examMode">⏱️ এক্সাম মোড (টাইমারসহ)</strong>
+        <span data-i18n="examModeDesc">প্রতি প্রশ্নে ৩০ সেকেন্ড ও স্পিড বোনাস পয়েন্ট</span>
+      </button>
+
+      <button id="mode-practice-btn" class="mode-choice">
+        <strong data-i18n="practiceMode">📖 প্র্যাকটিস মোড (টাইমার ছাড়া)</strong>
+        <span data-i18n="practiceModeDesc">সময়ের চাপ ছাড়াই ধীরে শিখে খেলুন</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Auth & Stats Modal -->
+  <div id="auth-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <button id="auth-close-btn" class="modal-close" aria-label="Close">✕</button>
+      <h3 data-i18n="authTitle">প্লেয়ার অ্যাকাউন্ট</h3>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 4px;" data-i18n="authSubtitle">লিডারবোর্ডে আপনার নাম ও স্কোর সেভ রাখতে লগইন করুন</p>
+
+      <div class="mini-stats">
+        <div><strong id="stats-played">0</strong><span data-i18n="quizzesPlayed">খেলা হয়েছে</span></div>
+        <div><strong id="stats-best">0</strong><span data-i18n="bestScore">সর্বোচ্চ স্কোর</span></div>
+        <div><strong id="stats-total">0</strong><span data-i18n="totalPoints">মোট পয়েন্ট</span></div>
+      </div>
+
+      <form id="auth-form">
+        <div class="form-group">
+          <label for="auth-name" data-i18n="nameLabel">আপনার নাম</label>
+          <input id="auth-name" class="input" type="text" data-i18n-placeholder="namePlaceholder" placeholder="যেমন: রাফি আহমেদ" />
+        </div>
+        <div class="form-group">
+          <label for="auth-email" data-i18n="emailLabel">ইমেইল (ঐচ্ছিক / ক্লাউড সিঙ্কের জন্য)</label>
+          <input id="auth-email" class="input" type="email" data-i18n-placeholder="emailPlaceholder" placeholder="name@example.com" />
+        </div>
+        <div id="cloud-password-group" class="form-group hidden">
+          <label for="auth-password" data-i18n="passwordLabel">পাসওয়ার্ড (শুধু ক্লাউড অ্যাকাউন্টের জন্য)</label>
+          <input id="auth-password" class="input" type="password" placeholder="••••••••" />
+        </div>
+
+        <p id="auth-error" class="form-error hidden"></p>
+
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 18px;">
+          <button type="submit" class="btn btn-primary btn-block" data-i18n="saveProfileBtn">প্রোফাইল সেভ / লগইন করুন</button>
+          <button type="button" id="btn-cloud-signup" class="btn btn-secondary btn-block hidden" data-i18n="signUpBtn">নতুন অ্যাকাউন্ট খুলুন</button>
+          <button type="button" id="btn-logout" class="btn btn-danger btn-block hidden" data-i18n="logoutBtn">লগআউট</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4 data-i18n="brand">কুইজ অ্যারেনা</h4>
+          <p data-i18n="footerDesc">বাংলাদেশ ও বিশ্বের বাংলা-ইংরেজি ভাষাভাষীদের জন্য ফ্রি শিক্ষামূলক ও বিনোদনমূলক কুইজ প্ল্যাটফর্ম।</p>
+        </div>
+        <div>
+          <h4 data-i18n="footerLinks">গুরুত্বপূর্ণ লিংক</h4>
+          <a href="index.html" data-i18n="navHome">হোম</a>
+          <a href="about.html" data-i18n="aboutLink">আমাদের সম্পর্কে</a>
+          <a href="contact.html" data-i18n="contactLink">যোগাযোগ</a>
+        </div>
+        <div>
+          <h4 data-i18n="footerLegal">নীতিমালা (AdSense Ready)</h4>
+          <a href="privacy.html" data-i18n="privacyLink">প্রাইভেসি পলিসি</a>
+          <a href="terms.html" data-i18n="termsLink">শর্তাবলী</a>
+        </div>
+      </div>
+      <div class="footer-bottom" data-i18n="copyright">© ২০২৬ কুইজ অ্যারেনা। সর্বস্বত্ব সংরক্ষিত।</div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/quizzes.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/share.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
