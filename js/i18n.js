@@ -9,6 +9,7 @@ window.I18N = {
     navHome: "হোম",
     navQuizzes: "সব কুইজ",
     navLeaderboard: "লিডারবোর্ড",
+    navBlog: "ব্লগ ও গাইড",
     navAbout: "আমাদের সম্পর্কে",
     navContact: "যোগাযোগ",
     loginBtn: "লগইন",
@@ -103,6 +104,8 @@ window.I18N = {
     privacyLink: "প্রাইভেসি পলিসি",
     termsLink: "শর্তাবলী",
     aboutLink: "আমাদের সম্পর্কে",
+    blogLink: "ব্লগ ও স্টাডি গাইড",
+    adminLink: "পোস্ট/কুইজ বিল্ডার",
     contactLink: "যোগাযোগ",
     copyright: "© ২০২৬ কুইজ অ্যারেনা। সর্বস্বত্ব সংরক্ষিত।"
   },
@@ -112,6 +115,7 @@ window.I18N = {
     navHome: "Home",
     navQuizzes: "Quizzes",
     navLeaderboard: "Leaderboard",
+    navBlog: "Blog & Guides",
     navAbout: "About",
     navContact: "Contact",
     loginBtn: "Sign In",
@@ -206,6 +210,8 @@ window.I18N = {
     privacyLink: "Privacy Policy",
     termsLink: "Terms & Conditions",
     aboutLink: "About Us",
+    blogLink: "Blog & Guides",
+    adminLink: "Post & Quiz Builder",
     contactLink: "Contact Us",
     copyright: "© 2026 QuizArena. All rights reserved."
   }

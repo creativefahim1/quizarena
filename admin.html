@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Post &amp; Quiz Builder (Admin) — QuizArena</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .builder-wrap { max-width: 960px; margin: 32px auto; }
+    .tab-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .q-block { background: var(--bg-soft); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-top: 16px; }
+    .q-block-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .action-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .guide-box { background: rgba(14, 165, 233, 0.12); border: 1px solid rgba(14, 165, 233, 0.35); border-radius: 14px; padding: 16px 20px; margin-bottom: 20px; font-size: 0.94rem; }
+    .saved-list { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); }
+    .saved-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; background: var(--bg-soft); border-radius: 10px; margin-top: 8px; }
+    @media (max-width: 720px) { .two-col { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand"><img src="assets/favicon.svg" alt="Logo" /><span>QuizArena Builder</span></a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">হোম / Home</a>
+        <a href="blog.html" class="nav-link">ব্লগ / Blog</a>
+        <a href="admin.html" class="nav-link active">পোস্ট ও কুইজ বিল্ডার</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn">☀️</button>
+        <a href="index.html" class="btn btn-secondary">সাইট দেখুন →</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container builder-wrap">
+    <div class="guide-box">
+      <strong>সহজ ৩ ধাপে নতুন কুইজ বা ব্লগ পেজ পাবলিশ করুন:</strong><br />
+      ১. নিচের ফর্ম পূরণ করুন → ২. ফাইল ডাউনলোড করুন (<code>quizzes.js</code> অথবা নতুন <code>posts/*.html</code> + <code>blog-data.js</code> + <code>sitemap.xml</code>) → ৩. আপনার GitHub Repository বা Netlify-তে আপলোড করলেই লাইভ!
+    </div>
+
+    <div class="tab-row">
+      <button id="tab-quiz-btn" class="filter-pill active">📝 নতুন কুইজ তৈরি (Quiz Builder)</button>
+      <button id="tab-post-btn" class="filter-pill">📰 নতুন ব্লগ পোস্ট / পেজ তৈরি (Page Builder)</button>
+    </div>
+
+    <!-- TAB 1: QUIZ BUILDER -->
+    <section id="quiz-tab" class="panel">
+      <h2>নতুন কুইজ সেট তৈরি করুন</h2>
+      <p style="color: var(--text-muted); font-size: 0.92rem; margin-top: 4px;">বাংলা বা ইংরেজি যেকোনো এক ভাষায় লিখলেও অটোমেটিক দুটোতেই কাজ করবে।</p>
+
+      <div class="two-col">
+        <div class="form-group">
+          <label for="qz-id">Quiz ID (ইংরেজি slug, স্পেস ছাড়া)</label>
+          <input id="qz-id" class="input" type="text" placeholder="e.g., bcs-bangla-sahitya" />
+        </div>
+        <div class="form-group">
+          <label for="qz-cat">Category / ক্যাটাগরি</label>
+          <select id="qz-cat" class="select" style="width:100%;">
+            <option value="job-gk">🎓 চাকরি ও সাধারণ জ্ঞান (Job &amp; GK)</option>
+            <option value="islamic">🌙 ইসলামিক কুইজ (Islamic)</option>
+            <option value="tech-english">💻 প্রোগ্রামিং ও ইংরেজি (Tech &amp; English)</option>
+            <option value="fun-brain">🧠 মজার ও ব্রেন টিজার (Fun &amp; IQ)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="form-group">
+          <label for="qz-diff">Difficulty / লেভেল</label>
+          <select id="qz-diff" class="select" style="width:100%;">
+            <option value="easy">সহজ (Easy)</option>
+            <option value="medium" selected>মাঝারি (Medium)</option>
+            <option value="hard">কঠিন (Hard)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="qz-time">প্রতি প্রশ্নে সময় (সেকেন্ড)</label>
+          <input id="qz-time" class="input" type="number" value="30" min="10" max="120" />
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="form-group">
+          <label for="qz-title-bn">কুইজের শিরোনাম (বাংলা) *</label>
+          <input id="qz-title-bn" class="input" type="text" placeholder="যেমন: বাংলা সাহিত্য ও ব্যাকরণ স্পেশাল" />
+        </div>
+        <div class="form-group">
+          <label for="qz-title-en">Quiz Title (English)</label>
+          <input id="qz-title-en" class="input" type="text" placeholder="e.g., Bangla Literature & Grammar Special" />
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="form-group">
+          <label for="qz-desc-bn">সংক্ষিপ্ত বিবরণ (বাংলা)</label>
+          <input id="qz-desc-bn" class="input" type="text" placeholder="চাকরির পরীক্ষার জন্য বাছাইকৃত গুরুত্বপূর্ণ প্রশ্ন।" />
+        </div>
+        <div class="form-group">
+          <label for="qz-desc-en">Short Description (English)</label>
+          <input id="qz-desc-en" class="input" type="text" placeholder="Curated questions for competitive exams." />
+        </div>
+      </div>
+
+      <div id="questions-container"></div>
+
+      <button id="btn-add-question" type="button" class="btn btn-secondary" style="margin-top: 16px;">+ আরও একটি প্রশ্ন যোগ করুন</button>
+
+      <div class="action-bar">
+        <button id="btn-save-quiz-preview" type="button" class="btn btn-primary">👁️ ব্রাউজারে সেভ ও প্রিভিউ করুন</button>
+        <button id="btn-download-quizzes-js" type="button" class="btn btn-secondary">⬇️ আপডেটেড quizzes.js ডাউনলোড</button>
+        <button id="btn-copy-quiz-snippet" type="button" class="btn btn-secondary">📋 কুইজ কোড কপি করুন</button>
+      </div>
+
+      <div id="saved-quizzes-wrap" class="saved-list hidden">
+        <h4>ব্রাউজারে সেভ করা আপনার কুইজসমূহ:</h4>
+        <div id="saved-quizzes-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: BLOG POST / PAGE BUILDER -->
+    <section id="post-tab" class="panel hidden">
+      <h2>নতুন ব্লগ পোস্ট ও আলাদা HTML পেজ তৈরি করুন</h2>
+      <p style="color: var(--text-muted); font-size: 0.92rem; margin-top: 4px;">এটি দিয়ে ওয়েবসাইটের পেজ সংখ্যা বাড়াতে পারবেন—যা Google Search (SEO) এবং AdSense অ্যাপ্রুভালের জন্য খুবই কার্যকর।</p>
+
+      <div class="two-col">
+        <div class="form-group">
+          <label for="ps-slug">Page Filename / Slug (ইংরেজিতে, স্পেস ছাড়া) *</label>
+          <input id="ps-slug" class="input" type="text" placeholder="e.g., 47th-bcs-bangla-guide" />
+        </div>
+        <div class="form-group">
+          <label for="ps-cat">Category / ক্যাটাগরি</label>
+          <select id="ps-cat" class="select" style="width:100%;">
+            <option value="job-gk">🎓 চাকরি ও সাধারণ জ্ঞান</option>
+            <option value="islamic">🌙 ইসলামিক জ্ঞান</option>
+            <option value="tech-english">💻 প্রোগ্রামিং ও ইংরেজি</option>
+            <option value="fun-brain">🧠 মজার ও ব্রেন টিজার</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="form-group">
+          <label for="ps-quiz-link">সাথে কোন কুইজ যুক্ত করবেন?</label>
+          <select id="ps-quiz-link" class="select" style="width:100%;"></select>
+        </div>
+        <div class="form-group">
+          <label for="ps-readtime">পড়ার সময় (Read Time)</label>
+          <input id="ps-readtime" class="input" type="text" value="5 min read" />
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="form-group">
+          <label for="ps-title-bn">পোস্টের শিরোনাম (বাংলা) *</label>
+          <input id="ps-title-bn" class="input" type="text" placeholder="যেমন: ৪৭তম বিসিএস বাংলা সাহিত্য প্রস্তুতির পূর্ণাঙ্গ গাইড" />
+        </div>
+        <div class="form-group">
+          <label for="ps-title-en">Post Title (English)</label>
+          <input id="ps-title-en" class="input" type="text" placeholder="e.g., Complete Guide to 47th BCS Bangla Literature" />
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="form-group">
+          <label for="ps-excerpt-bn">সংক্ষিপ্ত সারাংশ (বাংলা)</label>
+          <input id="ps-excerpt-bn" class="input" type="text" placeholder="পোস্ট কার্ডে ও গুগল সার্চে দেখানোর জন্য ১-২ লাইনের সারসংক্ষেপ।" />
+        </div>
+        <div class="form-group">
+          <label for="ps-excerpt-en">Short Excerpt (English)</label>
+          <input id="ps-excerpt-en" class="input" type="text" placeholder="1-2 line summary for blog cards and SEO description." />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="ps-body">মূল আর্টিকেল লিখুন * (হেডিংয়ের জন্য লাইনের শুরুতে <code>## </code> এবং লিস্টের জন্য <code>- </code> ব্যবহার করতে পারেন)</label>
+        <textarea id="ps-body" class="input" rows="10" style="width:100%;" placeholder="## ১. গুরুত্বপূর্ণ বিষয়সমূহ&#10;এখানে আপনার মূল লেখা লিখুন...&#10;&#10;- পয়েন্ট এক&#10;- পয়েন্ট দুই"></textarea>
+      </div>
+
+      <div class="action-bar">
+        <button id="btn-download-post-html" type="button" class="btn btn-primary">⬇️ নতুন HTML পেজ ডাউনলোড (posts/...html)</button>
+        <button id="btn-download-blog-data" type="button" class="btn btn-secondary">⬇️ আপডেটেড blog-data.js ডাউনলোড</button>
+        <button id="btn-download-sitemap" type="button" class="btn btn-secondary">⬇️ আপডেটেড sitemap.xml ডাউনলোড</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/quizzes.js"></script>
+  <script src="js/blog-data.js"></script>
+  <script>
+    (() => {
+      const STORAGE_QUIZ_KEY = "quizarena_custom_quizzes_v1";
+      let theme = localStorage.getItem("quizarena_theme_v1") || "dark";
+      let qCounter = 0;
+
+      function $(id) { return document.getElementById(id); }
+
+      function showToast(msg) {
+        const t = $("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(t._tid);
+        t._tid = setTimeout(() => t.classList.remove("show"), 2600);
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", theme);
+        $("theme-toggle").textContent = theme === "dark" ? "☀️" : "🌙";
+      }
+
+      $("theme-toggle").addEventListener("click", () => {
+        theme = theme === "dark" ? "light" : "dark";
+        localStorage.setItem("quizarena_theme_v1", theme);
+        applyTheme();
+      });
+
+      // Tab switching
+      function showTab(which) {
+        const isQuiz = which === "quiz";
+        $("quiz-tab").classList.toggle("hidden", !isQuiz);
+        $("post-tab").classList.toggle("hidden", isQuiz);
+        $("tab-quiz-btn").classList.toggle("active", isQuiz);
+        $("tab-post-btn").classList.toggle("active", !isQuiz);
+      }
+
+      $("tab-quiz-btn").addEventListener("click", () => showTab("quiz"));
+      $("tab-post-btn").addEventListener("click", () => showTab("post"));
+      if (window.location.hash === "#post-tab") showTab("post");
+
+      // Populate quiz dropdown for Blog Builder
+      function populateQuizDropdown() {
+        const custom = getSavedCustomQuizzes();
+        const all = [...custom, ...(window.QUIZZES || [])];
+        $("ps-quiz-link").innerHTML = all.map(q =>
+          `<option value="${escHtml(q.id)}">${escHtml(q.title.bn || q.title.en)} (${escHtml(q.id)})</option>`
+        ).join("");
+      }
+
+      function escHtml(s) {
+        return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+      }
+
+      function slugify(str) {
+        return String(str || "").toLowerCase().trim()
+          .replace(/[^a-z0-9\s-]/g, "")
+          .replace(/\s+/g, "-")
+          .replace(/-+/g, "-") || ("item-" + Date.now());
+      }
+
+      function downloadFile(filename, content, mime = "text/plain;charset=utf-8") {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      // Dynamic Questions in Quiz Builder
+      function addQuestionBlock() {
+        qCounter += 1;
+        const idx = qCounter;
+        const div = document.createElement("div");
+        div.className = "q-block";
+        div.innerHTML = `
+          <div class="q-block-head">
+            <strong>প্রশ্ন #${idx}</strong>
+            <button type="button" class="btn btn-danger remove-q-btn" style="padding: 5px 10px; font-size: 0.8rem;">মুছুন</button>
+          </div>
+          <div class="two-col">
+            <div class="form-group">
+              <label>প্রশ্ন (বাংলা) *</label>
+              <input class="input q-bn" type="text" placeholder="বাংলায় প্রশ্ন লিখুন" />
+            </div>
+            <div class="form-group">
+              <label>Question (English)</label>
+              <input class="input q-en" type="text" placeholder="Question in English (optional)" />
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="form-group"><label>অপশন A (বাংলা)</label><input class="input o0-bn" type="text" placeholder="অপশন A" /></div>
+            <div class="form-group"><label>Option A (English)</label><input class="input o0-en" type="text" placeholder="Option A (optional)" /></div>
+          </div>
+          <div class="two-col">
+            <div class="form-group"><label>অপশন B (বাংলা)</label><input class="input o1-bn" type="text" placeholder="অপশন B" /></div>
+            <div class="form-group"><label>Option B (English)</label><input class="input o1-en" type="text" placeholder="Option B (optional)" /></div>
+          </div>
+          <div class="two-col">
+            <div class="form-group"><label>অপশন C (বাংলা)</label><input class="input o2-bn" type="text" placeholder="অপশন C" /></div>
+            <div class="form-group"><label>Option C (English)</label><input class="input o2-en" type="text" placeholder="Option C (optional)" /></div>
+          </div>
+          <div class="two-col">
+            <div class="form-group"><label>অপশন D (বাংলা)</label><input class="input o3-bn" type="text" placeholder="অপশন D" /></div>
+            <div class="form-group"><label>Option D (English)</label><input class="input o3-en" type="text" placeholder="Option D (optional)" /></div>
+          </div>
+          <div class="two-col">
+            <div class="form-group">
+              <label>সঠিক উত্তর</label>
+              <select class="select q-ans" style="width:100%;">
+                <option value="0">অপশন A</option>
+                <option value="1">অপশন B</option>
+                <option value="2">অপশন C</option>
+                <option value="3">অপশন D</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>উত্তরের ব্যাখ্যা (বাংলা / EN)</label>
+              <input class="input q-exp" type="text" placeholder="সঠিক উত্তরের সংক্ষিপ্ত ব্যাখ্যা" />
+            </div>
+          </div>
+        `;
+        div.querySelector(".remove-q-btn").addEventListener("click", () => {
+          if ($("questions-container").children.length > 1) div.remove();
+          else showToast("অন্তত ১টি প্রশ্ন থাকতে হবে।");
+        });
+        $("questions-container").appendChild(div);
+      }
+
+      function buildQuizObject() {
+        const titleBn = $("qz-title-bn").value.trim();
+        const titleEn = $("qz-title-en").value.trim() || titleBn;
+        if (!titleBn && !titleEn) {
+          showToast("দয়া করে কুইজের শিরোনাম লিখুন।");
+          return null;
+        }
+        const id = ($("qz-id").value.trim() ? slugify($("qz-id").value) : slugify(titleEn));
+        const descBn = $("qz-desc-bn").value.trim() || titleBn;
+        const descEn = $("qz-desc-en").value.trim() || descBn;
+
+        const blocks = Array.from($("questions-container").querySelectorAll(".q-block"));
+        const questions = [];
+        for (const blk of blocks) {
+          const qBn = blk.querySelector(".q-bn").value.trim();
+          const qEn = blk.querySelector(".q-en").value.trim() || qBn;
+          if (!qBn && !qEn) continue;
+
+          const optsBn = [0,1,2,3].map(i => blk.querySelector(`.o${i}-bn`).value.trim() || blk.querySelector(`.o${i}-en`).value.trim() || `Option ${i+1}`);
+          const optsEn = [0,1,2,3].map(i => blk.querySelector(`.o${i}-en`).value.trim() || optsBn[i]);
+          const exp = blk.querySelector(".q-exp").value.trim() || (qBn || qEn);
+
+          questions.push({
+            q: { bn: qBn || qEn, en: qEn },
+            options: { bn: optsBn, en: optsEn },
+            answer: Number(blk.querySelector(".q-ans").value),
+            explanation: { bn: exp, en: exp }
+          });
+        }
+
+        if (!questions.length) {
+          showToast("অন্তত ১টি প্রশ্ন পূরণ করুন।");
+          return null;
+        }
+
+        return {
+          id,
+          category: $("qz-cat").value,
+          difficulty: $("qz-diff").value,
+          featured: false,
+          timePerQuestion: Math.max(10, Number($("qz-time").value) || 30),
+          title: { bn: titleBn || titleEn, en: titleEn },
+          description: { bn: descBn, en: descEn },
+          questions
+        };
+      }
+
+      function getSavedCustomQuizzes() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_QUIZ_KEY) || "[]"); }
+        catch { return []; }
+      }
+
+      function renderSavedQuizzes() {
+        const list = getSavedCustomQuizzes();
+        const wrap = $("saved-quizzes-wrap");
+        const container = $("saved-quizzes-list");
+        if (!list.length) {
+          wrap.classList.add("hidden");
+          return;
+        }
+        wrap.classList.remove("hidden");
+        container.innerHTML = list.map(q => `
+          <div class="saved-item">
+            <div>
+              <strong>${escHtml(q.title.bn)}</strong>
+              <span style="color:var(--text-muted); font-size:0.84rem;"> (${q.questions.length} প্রশ্ন • ${escHtml(q.id)})</span>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <a href="index.html?quiz=${encodeURIComponent(q.id)}" class="btn btn-primary" style="padding:6px 12px; font-size:0.82rem;">খেলুন</a>
+              <button type="button" class="btn btn-danger del-saved-q" data-id="${escHtml(q.id)}" style="padding:6px 12px; font-size:0.82rem;">মুছুন</button>
+            </div>
+          </div>
+        `).join("");
+        container.querySelectorAll(".del-saved-q").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-id");
+            const next = getSavedCustomQuizzes().filter(x => x.id !== id);
+            localStorage.setItem(STORAGE_QUIZ_KEY, JSON.stringify(next));
+            renderSavedQuizzes();
+            populateQuizDropdown();
+          });
+        });
+      }
+
+      $("btn-add-question").addEventListener("click", addQuestionBlock);
+
+      $("btn-save-quiz-preview").addEventListener("click", () => {
+        const qz = buildQuizObject();
+        if (!qz) return;
+        const list = getSavedCustomQuizzes().filter(x => x.id !== qz.id);
+        list.unshift(qz);
+        localStorage.setItem(STORAGE_QUIZ_KEY, JSON.stringify(list));
+        renderSavedQuizzes();
+        populateQuizDropdown();
+        showToast("কুইজ ব্রাউজারে সেভ হয়েছে! এখন খেলুন বা ডাউনলোড করুন।");
+      });
+
+      $("btn-download-quizzes-js").addEventListener("click", () => {
+        const qz = buildQuizObject();
+        const custom = getSavedCustomQuizzes();
+        const merged = [...(window.QUIZZES || [])];
+        custom.forEach(c => {
+          if (!merged.some(m => m.id === c.id)) merged.unshift(c);
+        });
+        if (qz && !merged.some(m => m.id === qz.id)) merged.unshift(qz);
+
+        const content = `// QuizArena Bilingual Question Bank (Updated via admin.html)\n\nwindow.QUIZ_CATEGORIES = ${JSON.stringify(window.QUIZ_CATEGORIES, null, 2)};\n\nwindow.QUIZZES = ${JSON.stringify(merged, null, 2)};\n`;
+        downloadFile("quizzes.js", content, "application/javascript;charset=utf-8");
+        showToast("quizzes.js ডাউনলোড হয়েছে! js/ ফোল্ডারে রিপ্লেস করুন।");
+      });
+
+      $("btn-copy-quiz-snippet").addEventListener("click", async () => {
+        const qz = buildQuizObject();
+        if (!qz) return;
+        const text = JSON.stringify(qz, null, 2) + ",";
+        await navigator.clipboard.writeText(text);
+        showToast("কুইজ কোড কপি হয়েছে!");
+      });
+
+      // Blog Post / Page Builder
+      function formatArticleBody(raw) {
+        const lines = raw.split(/\r?\n/);
+        let html = "";
+        let inList = false;
+        const closeList = () => {
+          if (inList) { html += "      </ul>\n"; inList = false; }
+        };
+        for (const line of lines) {
+          const t = line.trim();
+          if (!t) { closeList(); continue; }
+          if (t.startsWith("## ")) {
+            closeList();
+            html += `      <h2>${escHtml(t.slice(3))}</h2>\n`;
+          } else if (t.startsWith("- ")) {
+            if (!inList) { html += "      <ul>\n"; inList = true; }
+            html += `        <li>${escHtml(t.slice(2))}</li>\n`;
+          } else {
+            closeList();
+            html += `      <p>${escHtml(t)}</p>\n`;
+          }
+        }
+        closeList();
+        return html;
+      }
+
+      function buildPostEntry() {
+        const titleBn = $("ps-title-bn").value.trim();
+        const titleEn = $("ps-title-en").value.trim() || titleBn;
+        const bodyRaw = $("ps-body").value.trim();
+        if ((!titleBn && !titleEn) || !bodyRaw) {
+          showToast("পোস্টের শিরোনাম এবং মূল লেখা দিন।");
+          return null;
+        }
+        const slug = slugify($("ps-slug").value.trim() || titleEn);
+        const excerptBn = $("ps-excerpt-bn").value.trim() || titleBn;
+        const excerptEn = $("ps-excerpt-en").value.trim() || excerptBn;
+        const readTimeVal = $("ps-readtime").value.trim() || "5 min read";
+        const today = new Date().toISOString().slice(0, 10);
+
+        return {
+          meta: {
+            slug,
+            url: `posts/${slug}.html`,
+            category: $("ps-cat").value,
+            date: today,
+            readTime: { bn: readTimeVal, en: readTimeVal },
+            linkedQuizId: $("ps-quiz-link").value,
+            title: { bn: titleBn || titleEn, en: titleEn },
+            excerpt: { bn: excerptBn, en: excerptEn }
+          },
+          bodyRaw
+        };
+      }
+
+      $("btn-download-post-html").addEventListener("click", () => {
+        const built = buildPostEntry();
+        if (!built) return;
+        const { meta, bodyRaw } = built;
+        const bodyHtml = formatArticleBody(bodyRaw);
+        const html = `<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escHtml(meta.title.bn)} — QuizArena</title>
+  <meta name="description" content="${escHtml(meta.excerpt.bn)}" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="../index.html" class="brand"><img src="../assets/favicon.svg" alt="Logo" /><span>QuizArena</span></a>
+      <nav class="nav-links">
+        <a href="../index.html" class="nav-link">হোম / Home</a>
+        <a href="../blog.html" class="nav-link active">ব্লগ ও গাইড / Blog</a>
+        <a href="../about.html" class="nav-link">About</a>
+        <a href="../contact.html" class="nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="page-card">
+      <div style="margin-bottom: 12px; font-size: 0.88rem; color: var(--text-muted);">
+        <a href="../index.html">Home</a> / <a href="../blog.html">Blog</a> / <span>${escHtml(meta.category)}</span>
+      </div>
+      <h1>${escHtml(meta.title.bn)}</h1>
+      <p style="font-size: 0.9rem;">📅 ${escHtml(meta.date)} • ⏱️ ${escHtml(meta.readTime.bn)}</p>
+
+      <div class="ad-slot">
+        <span class="ad-slot-label">Advertisement (AdSense Ready)</span>
+        <span class="ad-slot-note">Article top responsive ad placement</span>
+      </div>
+
+${bodyHtml}
+      <div style="margin-top: 26px; padding: 20px; border-radius: 14px; background: var(--bg-soft); border: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;">
+        <div>
+          <strong>এবার কুইজ খেলে নিজেকে যাচাই করুন!</strong>
+          <p style="margin: 4px 0 0; font-size: 0.92rem;">এই টপিকের ওপর অনুশীলন কুইজ শুরু করুন।</p>
+        </div>
+        <a href="../index.html?quiz=${encodeURIComponent(meta.linkedQuizId)}" class="btn btn-primary">কুইজ খেলুন →</a>
+      </div>
+
+      <p style="margin-top: 22px;"><a href="../blog.html" class="btn btn-secondary">← সব ব্লগ পোস্ট দেখুন</a></p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-bottom">© 2026 QuizArena. All rights reserved.</div>
+  </footer>
+</body>
+</html>
+`;
+        downloadFile(`${meta.slug}.html`, html, "text/html;charset=utf-8");
+        showToast(`${meta.slug}.html ডাউনলোড হয়েছে! posts/ ফোল্ডারে রাখুন।`);
+      });
+
+      $("btn-download-blog-data").addEventListener("click", () => {
+        const built = buildPostEntry();
+        const list = [...(window.BLOG_POSTS || [])];
+        if (built && !list.some(p => p.slug === built.meta.slug)) {
+          list.unshift(built.meta);
+        }
+        const content = `// QuizArena Blog & Study Guides Catalog (Updated via admin.html)\n\nwindow.BLOG_POSTS = ${JSON.stringify(list, null, 2)};\n`;
+        downloadFile("blog-data.js", content, "application/javascript;charset=utf-8");
+        showToast("blog-data.js ডাউনলোড হয়েছে! js/ ফোল্ডারে রাখুন।");
+      });
+
+      $("btn-download-sitemap").addEventListener("click", () => {
+        const built = buildPostEntry();
+        const list = [...(window.BLOG_POSTS || [])];
+        if (built && !list.some(p => p.slug === built.meta.slug)) {
+          list.unshift(built.meta);
+        }
+        const base = window.location.origin && !window.location.origin.includes("localhost")
+          ? new URL(".", window.location.href).href.replace(/\/+$/, "")
+          : "https://creativefahim1.github.io/quizarena";
+        const staticPages = ["", "blog.html", "about.html", "privacy.html", "terms.html", "contact.html"];
+        const urls = [
+          ...staticPages.map(p => `  <url><loc>${base}/${p}</loc><priority>${p === "" ? "1.0" : "0.7"}</priority></url>`),
+          ...list.map(post => `  <url><loc>${base}/${post.url}</loc><priority>0.8</priority></url>`)
+        ];
+        const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
+        downloadFile("sitemap.xml", xml, "application/xml;charset=utf-8");
+        showToast("sitemap.xml ডাউনলোড হয়েছে!");
+      });
+
+      // Init
+      applyTheme();
+      addQuestionBlock();
+      renderSavedQuizzes();
+      populateQuizDropdown();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ব্লগ ও স্টাডি গাইড — QuizArena</title>
+  <meta name="description" content="বিসিএস প্রস্তুতি, ইসলামিক জ্ঞান, প্রোগ্রামিং ও ইংরেজি শেখার বাংলা ও ইংরেজি স্টাডি গাইড এবং আর্টিকেল।" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/favicon.svg" alt="QuizArena Logo" />
+        <span id="blog-brand">কুইজ অ্যারেনা</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link" id="nav-home">হোম</a>
+        <a href="blog.html" class="nav-link active" id="nav-blog">ব্লগ ও গাইড</a>
+        <a href="admin.html" class="nav-link" id="nav-admin">পোস্ট/কুইজ বিল্ডার</a>
+        <a href="about.html" class="nav-link" id="nav-about">আমাদের সম্পর্কে</a>
+        <a href="contact.html" class="nav-link" id="nav-contact">যোগাযোগ</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="lang-toggle" class="icon-btn">English</button>
+        <button id="theme-toggle" class="icon-btn">☀️</button>
+        <a href="admin.html" class="btn btn-primary" id="btn-write-post">+ নতুন পোস্ট</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" style="padding-bottom: 18px;">
+      <div class="hero-badge" id="blog-badge">📚 স্টাডি গাইড ও শিক্ষামূলক ব্লগ</div>
+      <h1 id="blog-title">পড়ুন, শিখুন এবং সাথে সাথেই কুইজ খেলুন!</h1>
+      <p id="blog-subtitle">প্রতিটি আর্টিকেলের সাথে রয়েছে সম্পর্কিত কুইজ—যা আপনাকে Google-এ নতুন বিষয় খুঁজে পেতে এবং পরীক্ষার প্রস্তুতি ঝালাই করতে সাহায্য করবে।</p>
+    </section>
+
+    <div class="ad-slot">
+      <span class="ad-slot-label">Advertisement (AdSense Ready Slot)</span>
+      <span class="ad-slot-note">Blog Hub top responsive banner slot</span>
+    </div>
+
+    <div class="toolbar">
+      <div id="blog-cat-filters" class="filter-pills"></div>
+      <div class="search-controls">
+        <input id="blog-search" class="input" type="search" placeholder="পোস্ট খুঁজুন..." />
+      </div>
+    </div>
+
+    <div id="blog-grid" class="quiz-grid"></div>
+    <div id="blog-empty" class="empty-state hidden">
+      <p id="blog-empty-msg">কোনো আর্টিকেল পাওয়া যায়নি।</p>
+    </div>
+
+    <div class="ad-slot">
+      <span class="ad-slot-label">Advertisement (AdSense Ready Slot)</span>
+      <span class="ad-slot-note">Blog Hub bottom responsive banner slot</span>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>QuizArena</h4>
+          <p id="footer-desc">বাংলাদেশ ও বিশ্বের বাংলা-ইংরেজি ভাষাভাষীদের জন্য ফ্রি শিক্ষামূলক ও বিনোদনমূলক কুইজ প্ল্যাটফর্ম।</p>
+        </div>
+        <div>
+          <h4>Links</h4>
+          <a href="index.html">Home / হোম</a>
+          <a href="blog.html">Blog / ব্লগ</a>
+          <a href="admin.html">Post &amp; Quiz Builder</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <a href="about.html">About Us</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms &amp; Conditions</a>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 QuizArena. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="js/quizzes.js"></script>
+  <script src="js/blog-data.js"></script>
+  <script>
+    (() => {
+      let lang = localStorage.getItem("quizarena_lang_v1") || "bn";
+      let theme = localStorage.getItem("quizarena_theme_v1") || "dark";
+      let activeCat = "all";
+      let query = "";
+
+      const copy = {
+        bn: {
+          brand: "কুইজ অ্যারেনা",
+          home: "হোম",
+          blog: "ব্লগ ও গাইড",
+          admin: "পোস্ট/কুইজ বিল্ডার",
+          about: "আমাদের সম্পর্কে",
+          contact: "যোগাযোগ",
+          write: "+ নতুন পোস্ট",
+          badge: "📚 স্টাডি গাইড ও শিক্ষামূলক ব্লগ",
+          title: "পড়ুন, শিখুন এবং সাথে সাথেই কুইজ খেলুন!",
+          subtitle: "প্রতিটি আর্টিকেলের সাথে রয়েছে সম্পর্কিত কুইজ—যা আপনাকে পরীক্ষার প্রস্তুতি ঝালাই করতে ও নতুন বিষয় শিখতে সাহায্য করবে।",
+          search: "পোস্ট খুঁজুন...",
+          all: "সব ক্যাটাগরি",
+          readMore: "বিস্তারিত পড়ুন",
+          playQuiz: "কুইজ খেলুন",
+          empty: "কোনো আর্টিকেল পাওয়া যায়নি।",
+          langBtn: "English"
+        },
+        en: {
+          brand: "QuizArena",
+          home: "Home",
+          blog: "Blog & Guides",
+          admin: "Post & Quiz Builder",
+          about: "About",
+          contact: "Contact",
+          write: "+ New Post",
+          badge: "📚 Study Guides & Educational Blog",
+          title: "Read, Learn & Test Yourself Immediately!",
+          subtitle: "Every guide pairs concise study notes with an interactive quiz so you can master topics faster.",
+          search: "Search articles...",
+          all: "All Categories",
+          readMore: "Read Article",
+          playQuiz: "Play Quiz",
+          empty: "No matching articles found.",
+          langBtn: "বাংলা"
+        }
+      };
+
+      function esc(s) {
+        return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", theme);
+        document.getElementById("theme-toggle").textContent = theme === "dark" ? "☀️" : "🌙";
+      }
+
+      function getAllPosts() {
+        let custom = [];
+        try { custom = JSON.parse(localStorage.getItem("quizarena_custom_posts_v1") || "[]"); } catch {}
+        const merged = [...custom, ...(window.BLOG_POSTS || [])];
+        const seen = new Set();
+        return merged.filter(p => p && p.slug && !seen.has(p.slug) && seen.add(p.slug));
+      }
+
+      function renderFilters() {
+        const c = copy[lang];
+        const pills = [
+          `<button class="filter-pill ${activeCat === "all" ? "active" : ""}" data-cat="all">${c.all}</button>`,
+          ...QUIZ_CATEGORIES.map(cat =>
+            `<button class="filter-pill ${activeCat === cat.id ? "active" : ""}" data-cat="${cat.id}">${cat.icon} ${esc(cat.name[lang])}</button>`
+          )
+        ];
+        const wrap = document.getElementById("blog-cat-filters");
+        wrap.innerHTML = pills.join("");
+        wrap.querySelectorAll(".filter-pill").forEach(btn => {
+          btn.addEventListener("click", () => {
+            activeCat = btn.getAttribute("data-cat");
+            renderFilters();
+            renderPosts();
+          });
+        });
+      }
+
+      function renderPosts() {
+        const c = copy[lang];
+        const q = query.trim().toLowerCase();
+        const posts = getAllPosts().filter(p => {
+          const catOk = activeCat === "all" || p.category === activeCat;
+          const qOk = !q ||
+            (p.title.bn || "").toLowerCase().includes(q) ||
+            (p.title.en || "").toLowerCase().includes(q) ||
+            (p.excerpt.bn || "").toLowerCase().includes(q) ||
+            (p.excerpt.en || "").toLowerCase().includes(q);
+          return catOk && qOk;
+        });
+
+        const grid = document.getElementById("blog-grid");
+        const empty = document.getElementById("blog-empty");
+        if (!posts.length) {
+          grid.innerHTML = "";
+          empty.classList.remove("hidden");
+          return;
+        }
+        empty.classList.add("hidden");
+        grid.innerHTML = posts.map(post => {
+          const cat = QUIZ_CATEGORIES.find(x => x.id === post.category);
+          const quizHref = post.linkedQuizId ? `index.html?quiz=${encodeURIComponent(post.linkedQuizId)}` : "index.html";
+          const isPreviewOnly = Boolean(post.previewOnly);
+          const readHref = isPreviewOnly ? `#preview` : esc(post.url);
+          return `
+            <article class="quiz-card">
+              <div>
+                <div class="quiz-card-top">
+                  <span class="cat-badge">${cat ? cat.icon + " " + esc(cat.name[lang]) : "📝 Blog"}</span>
+                  <span class="diff-badge diff-easy">${esc(post.readTime[lang] || "4 min")}</span>
+                </div>
+                <h3 class="quiz-card-title">${esc(post.title[lang] || post.title.bn)}</h3>
+                <p class="quiz-card-desc">${esc(post.excerpt[lang] || post.excerpt.bn)}</p>
+              </div>
+              <div class="quiz-card-footer">
+                <div class="quiz-meta">
+                  <span>📅 ${esc(post.date)}</span>
+                  ${isPreviewOnly ? `<span>⚠️ Local Preview</span>` : ""}
+                </div>
+                <div style="display:flex; gap:8px;">
+                  ${isPreviewOnly
+                    ? `<a href="admin.html#post-tab" class="btn btn-secondary" style="flex:1;">Download HTML</a>`
+                    : `<a href="${readHref}" class="btn btn-primary" style="flex:1;">${c.readMore} →</a>`
+                  }
+                  <a href="${quizHref}" class="btn btn-secondary">${c.playQuiz}</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      function applyLang() {
+        const c = copy[lang];
+        document.documentElement.lang = lang;
+        document.getElementById("blog-brand").textContent = c.brand;
+        document.getElementById("nav-home").textContent = c.home;
+        document.getElementById("nav-blog").textContent = c.blog;
+        document.getElementById("nav-admin").textContent = c.admin;
+        document.getElementById("nav-about").textContent = c.about;
+        document.getElementById("nav-contact").textContent = c.contact;
+        document.getElementById("btn-write-post").textContent = c.write;
+        document.getElementById("blog-badge").textContent = c.badge;
+        document.getElementById("blog-title").textContent = c.title;
+        document.getElementById("blog-subtitle").textContent = c.subtitle;
+        document.getElementById("blog-search").setAttribute("placeholder", c.search);
+        document.getElementById("blog-empty-msg").textContent = c.empty;
+        document.getElementById("lang-toggle").textContent = c.langBtn;
+        renderFilters();
+        renderPosts();
+      }
+
+      document.getElementById("lang-toggle").addEventListener("click", () => {
+        lang = lang === "bn" ? "en" : "bn";
+        localStorage.setItem("quizarena_lang_v1", lang);
+        applyLang();
+      });
+      document.getElementById("theme-toggle").addEventListener("click", () => {
+        theme = theme === "dark" ? "light" : "dark";
+        localStorage.setItem("quizarena_theme_v1", theme);
+        applyTheme();
+      });
+      document.getElementById("blog-search").addEventListener("input", e => {
+        query = e.target.value;
+        renderPosts();
+      });
+
+      applyTheme();
+      applyLang();
+    })();
+  </script>
+</body>
+</html>

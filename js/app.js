@@ -817,12 +817,37 @@
     });
   }
 
+  function loadCustomPreviewQuizzes() {
+    try {
+      const saved = JSON.parse(localStorage.getItem("quizarena_custom_quizzes_v1") || "[]");
+      if (Array.isArray(saved)) {
+        saved.forEach(item => {
+          if (item && item.id && !QUIZZES.some(q => q.id === item.id)) {
+            QUIZZES.unshift(item);
+          }
+        });
+      }
+    } catch {
+      // Ignore malformed preview data
+    }
+  }
+
+  function handleQueryParams() {
+    const params = new URLSearchParams(window.location.search);
+    const quizId = params.get("quiz");
+    if (quizId && QUIZZES.some(q => q.id === quizId)) {
+      openModeModal(quizId);
+    }
+  }
+
   function init() {
+    loadCustomPreviewQuizzes();
     applyTheme();
     applySoundUI();
     bindEvents();
     applyTranslations();
     initAdSlots();
+    handleQueryParams();
   }
 
   document.addEventListener("DOMContentLoaded", init);
