@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://creativefahim1.github.io/quizarena/</loc><priority>1.0</priority></url>
-  <url><loc>https://creativefahim1.github.io/quizarena/blog.html</loc><priority>0.9</priority></url>
+  <url><loc>https://creativefahim1.github.io/quizarena/blog.html</loc><priority>0.7</priority></url>
+  <url><loc>https://creativefahim1.github.io/quizarena/about.html</loc><priority>0.7</priority></url>
+  <url><loc>https://creativefahim1.github.io/quizarena/privacy.html</loc><priority>0.7</priority></url>
+  <url><loc>https://creativefahim1.github.io/quizarena/terms.html</loc><priority>0.7</priority></url>
+  <url><loc>https://creativefahim1.github.io/quizarena/contact.html</loc><priority>0.7</priority></url>
+  <url><loc>https://creativefahim1.github.io/quizarena/posts/umm-ayman-barakah.html</loc><priority>0.8</priority></url>
   <url><loc>https://creativefahim1.github.io/quizarena/posts/bcs-bangladesh-preparation.html</loc><priority>0.8</priority></url>
   <url><loc>https://creativefahim1.github.io/quizarena/posts/islamic-knowledge-101.html</loc><priority>0.8</priority></url>
   <url><loc>https://creativefahim1.github.io/quizarena/posts/coding-and-english-roadmap.html</loc><priority>0.8</priority></url>
   <url><loc>https://creativefahim1.github.io/quizarena/posts/brain-training-iq-tips.html</loc><priority>0.8</priority></url>
-  <url><loc>https://creativefahim1.github.io/quizarena/about.html</loc><priority>0.6</priority></url>
-  <url><loc>https://creativefahim1.github.io/quizarena/privacy.html</loc><priority>0.5</priority></url>
-  <url><loc>https://creativefahim1.github.io/quizarena/terms.html</loc><priority>0.5</priority></url>
-  <url><loc>https://creativefahim1.github.io/quizarena/contact.html</loc><priority>0.6</priority></url>
 </urlset>
